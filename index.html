@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Country Game</title>
+</head>
+<body>
+  <h2>🌍 Click to make a country</h2>
+
+  <input type="color" id="color" value="#ff0000">
+  <p>Pick your country color, then click the map</p>
+
+  <canvas id="map" width="600" height="400" style="border:2px solid black"></canvas>
+
+  <script>
+    const canvas = document.getElementById("map");
+    const ctx = canvas.getContext("2d");
+    const color = document.getElementById("color");
+
+    const SIZE = 20; // tile size
+
+    // draw grid
+    for (let x = 0; x < canvas.width; x += SIZE) {
+      for (let y = 0; y < canvas.height; y += SIZE) {
+        ctx.strokeRect(x, y, SIZE, SIZE);
+      }
+    }
+
+    canvas.addEventListener("click", e => {
+      const x = Math.floor(e.offsetX / SIZE) * SIZE;
+      const y = Math.floor(e.offsetY / SIZE) * SIZE;
+
+      ctx.fillStyle = color.value;
+      ctx.fillRect(x, y, SIZE, SIZE);
+      ctx.strokeRect(x, y, SIZE, SIZE);
+    });
+  </script>
+</body>
+</html>
